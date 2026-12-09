@@ -28,8 +28,23 @@ Stop re-explaining your project every time you open a new AI chat. Copy these 3 
 2. **Tell your AI to populate it:**
    > *"Read `AGENTS.md`, then fill in `docs/index.md` and `docs/log.md` for this project."*
 3. **Use the 2-word daily loop:**
-   * **End of session:** Type **`/wrapup`** *(or say: "Log what we just finished and our Next Step to `docs/log.md`")*.
+   * **End of session:** Type **`wrap up`** *(triggers the `okf-wrapup` skill to log what shipped and write your Next Step into `docs/log.md`)*.
    * **Start of next session (even weeks later):** Open a blank chat and type **`catch me up`**.
+
+---
+
+## ⚡ Create Both Skills in 10 Seconds (Copy-Paste Prompts)
+
+Never created an AI skill before? You can either copy the ready-made [`skills/`](./skills) folder directly into your agent's skills directory, **or** paste either 1-line prompt below straight into Antigravity, Claude Code, or Cursor:
+
+* **Create the `okf-init` skill:**
+  ```text
+  Create a reusable skill called okf-init that sets up AGENTS.md, docs/index.md, and docs/log.md with OKF v0.2 YAML frontmatter whenever I say "OKF this project".
+  ```
+* **Create the `okf-wrapup` skill:**
+  ```text
+  Create a reusable skill called okf-wrapup that updates docs/index.md (short like a restaurant menu), updates YAML status fields, and appends today's changes plus a bold Next Step to docs/log.md whenever I say "wrap up".
+  ```
 
 ---
 
@@ -38,7 +53,7 @@ Stop re-explaining your project every time you open a new AI chat. Copy these 3 
 | File | Role | Why It Matters |
 | :--- | :--- | :--- |
 | [`AGENTS.md`](./AGENTS.md) | **Project Rulebook** | Forces any AI to check `docs/index.md` + `docs/log.md` *before* touching code, and log milestones automatically. |
-| [`docs/index.md`](./docs/index.md) | **Table of Contents** | Keeps startup context tiny via progressive disclosure (1 line + 1 link per doc). |
-| [`docs/log.md`](./docs/log.md) | **Mission Log** | Chronological changelog + bold **`Next Step:`** so you pick right back up in 5 seconds. |
-| [`skills/okf-init/SKILL.md`](./skills/okf-init/SKILL.md) | **Bootstrap Skill** | Type *"OKF this project"* to auto-create the 3 files in any new or existing folder. |
-| [`skills/okf-wrapup/SKILL.md`](./skills/okf-wrapup/SKILL.md) | **Auto-Log Skill** | Type **`/wrapup`** to auto-update `index.md`, YAML `status:`, and your `Next Step:` in `log.md`. |
+| [`docs/index.md`](./docs/index.md) | **Restaurant Menu** | Keeps startup context tiny via progressive disclosure (1 line + 1 link per doc). |
+| [`docs/log.md`](./docs/log.md) | **Session Receipts** | Chronological changelog + bold **`Next Step:`** so you pick right back up in 5 seconds. |
+| [`skills/okf-init/SKILL.md`](./skills/okf-init/SKILL.md) | **Bootstrap Skill** | Type **`OKF this project`** to auto-create the 3 files in any new or existing folder. |
+| [`skills/okf-wrapup/SKILL.md`](./skills/okf-wrapup/SKILL.md) | **Auto-Log Skill** | Type **`wrap up`** to auto-update `index.md`, YAML `status:`, and your `Next Step:` in `log.md`. |
